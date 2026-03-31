@@ -1,0 +1,6 @@
+.env
+data/
+__pycache__/
+*.pyc
+config.json
+price_history.json

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitcoin Monitor</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1>Bitcoin Monitor</h1>
+                <span class="status-dot" id="statusDot"></span>
+                <span class="last-update" id="lastUpdate">Carregando...</span>
+            </div>
+            <div class="header-right">
+                <span class="users-count" id="usersCount"></span>
+            </div>
+        </header>
+
+        <!-- Banner Telegram -->
+        <section class="telegram-banner">
+            <div class="telegram-content">
+                <div class="telegram-text">
+                    <h2>Receba alertas no seu celular!</h2>
+                    <p>Use nosso bot no Telegram para configurar alertas personalizados de compra e venda de Bitcoin. Receba notificacoes automaticas quando seus alvos forem atingidos.</p>
+                    <div class="telegram-commands">
+                        <code>/start</code> Comecar
+                        <code>/compra 5000 15/03/2025</code> Registrar compra (calcula BTC automatico!)
+                        <code>/alerta 10</code> Alerta de +10%
+                        <code>/preco</code> Ver preco atual
+                    </div>
+                </div>
+                <a href="https://t.me/criptoedg_bot" target="_blank" class="btn btn-telegram">
+                    Abrir Bot no Telegram
+                </a>
+            </div>
+        </section>
+
+        <!-- Preco Principal -->
+        <section class="price-card">
+            <div class="price-label">Preco Atual do Bitcoin</div>
+            <div class="price-main" id="currentPrice">Carregando...</div>
+            <div class="price-change" id="priceChange24h">--</div>
+        </section>
+
+        <!-- Cards de Info -->
+        <section class="summary-grid">
+            <div class="card">
+                <div class="card-icon">24h</div>
+                <div class="card-label">Variacao 24 Horas</div>
+                <div class="card-value" id="change24h">--</div>
+                <div class="card-sub">Ultimas 24 horas</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">BTC</div>
+                <div class="card-label">Usuarios Monitorando</div>
+                <div class="card-value" id="totalUsers">--</div>
+                <div class="card-sub">Recebendo alertas</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">BOT</div>
+                <div class="card-label">Status do Bot</div>
+                <div class="card-value status-online">Online</div>
+                <div class="card-sub">Monitoramento ativo</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">API</div>
+                <div class="card-label">Fonte de Dados</div>
+                <div class="card-value">CoinGecko</div>
+                <div class="card-sub">Atualizado a cada 60s</div>
+            </div>
+        </section>
+
+        <!-- Grafico de Preco -->
+        <section class="chart-section">
+            <h2>Historico de Preco (24h)</h2>
+            <canvas id="priceChart" height="100"></canvas>
+        </section>
+
+        <!-- Como Usar -->
+        <section class="how-to-section">
+            <h2>Como Usar o Bitcoin Monitor</h2>
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Abra o Bot</h3>
+                    <p>Clique no botao acima para abrir nosso bot no Telegram e envie <code>/start</code></p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Registre sua Compra</h3>
+                    <p>Diga quanto gastou e quando: <code>/compra 5000 15/03/2025</code> — o BTC e calculado automaticamente!</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Crie Alertas</h3>
+                    <p>Adicione alertas personalizados: <code>/alerta 10</code> para +10% de lucro</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Receba Avisos</h3>
+                    <p>Relaxe! Voce sera notificado automaticamente quando seus alvos forem atingidos</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Bitcoin Monitor &mdash; Monitoramento gratuito de Bitcoin com alertas via Telegram</p>
+            <p class="footer-sub">Dados fornecidos pela CoinGecko API. Nao constitui aconselhamento financeiro.</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>

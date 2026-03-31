@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: bitcoin-monitor
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 1 --threads 2
+    plan: free
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: WEBHOOK_URL
+        sync: false
+      - key: MODE
+        value: webhook
+      - key: CHECK_INTERVAL
+        value: "60"
+      - key: PYTHON_VERSION
+        value: "3.11.0"
